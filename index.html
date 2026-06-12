@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TERMINAL L-9: PRIVACY PROTOCOL</title>
+    <style>
+        :root {
+            --matrix-green: #00ff41;
+            --dim-green: #003b11;
+            --bg-black: #0a0a0a;
+            --alert-red: #ff0000;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--matrix-green);
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+        }
+
+        .terminal {
+            max-width: 800px;
+            width: 100%;
+            border: 1px solid var(--dim-green);
+            padding: 40px;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.1);
+            position: relative;
+            background: linear-gradient(180deg, rgba(10, 10, 10, 1) 0%, rgba(15, 15, 15, 1) 100%);
+        }
+
+        .terminal::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        header {
+            border-bottom: 2px solid var(--matrix-green);
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+
+        h1 { font-size: 1.5rem; letter-spacing: 5px; margin: 0; }
+        h2 { font-size: 1.2rem; border-left: 4px solid var(--alert-red); padding-left: 10px; margin-top: 40px; color: #fff; }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            margin-bottom: 20px;
+            color: var(--dim-green);
+        }
+
+        .highlight { color: #fff; background: var(--dim-green); padding: 2px 5px; }
+        .red-alert { color: var(--alert-red); font-weight: bold; }
+
+        section { margin-bottom: 25px; }
+
+        ul { list-style-type: "[*] "; padding-left: 20px; }
+        li { margin-bottom: 10px; }
+
+        footer {
+            margin-top: 50px;
+            border-top: 1px solid var(--dim-green);
+            padding-top: 20px;
+            font-size: 0.8rem;
+            text-align: center;
+            color: var(--dim-green);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 1.2rem;
+            background: var(--matrix-green);
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        a { color: var(--matrix-green); text-decoration: none; border-bottom: 1px dashed var(--matrix-green); }
+        a:hover { background: var(--matrix-green); color: var(--bg-black); }
+
+        @media (max-width: 600px) {
+            .terminal { padding: 15px; border: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="terminal">
+    <div class="status-bar">
+        <span>ENCRYPTED_NODE: SR-TECH-SECURE</span>
+        <span>AUTH_LEVEL: L-9 (CLASSIFIED)</span>
+    </div>
+
+    <header>
+        <h1>TOP SECRET - PRIVACY POLICY</h1>
+        <p class="red-alert">PROTOCOLO DE PROTECCIÓN DE DATOS V2.0</p>
+    </header>
+
+    <section>
+        <p>> INICIANDO LECTURA DE POLÍTICA DE PRIVACIDAD... <span class="cursor"></span></p>
+        <p>Esta política de privacidad rige el uso de la aplicación móvil <span class="highlight">Top Secret</span> (com.srtechsamuromero.topsecret) creada por <strong>Samu Romero (SR Tech)</strong>.</p>
+    </section>
+
+    <h2>01. RECOLECCIÓN DE INFORMACIÓN</h2>
+    <section>
+        <p>La aplicación <span class="highlight">Top Secret</span> está diseñada bajo el principio de <strong>Zero-Knowledge</strong>:</p>
+        <ul>
+            <li><strong>No se recopilan datos personales:</strong> No solicitamos nombres, correos electrónicos, números de teléfono ni identificadores personales.</li>
+            <li><strong>Sin transmisión externa:</strong> Ningún dato introducido en la app o generado por ella sale del dispositivo. No utilizamos servidores externos para almacenar sus "Secretos".</li>
+            <li><strong>Sin cookies ni rastreadores:</strong> No empleamos SDKs de terceros para análisis, marketing o publicidad.</li>
+        </ul>
+    </section>
+
+    <h2>02. PERMISOS REQUERIDOS Y USO</h2>
+    <section>
+        <p>Para su funcionamiento de alta seguridad, la app solicita los siguientes accesos técnicos:</p>
+        <ul>
+            <li><span class="highlight">BIOMETRÍA (USE_BIOMETRIC):</span> Utilizado exclusivamente para autenticar su identidad localmente. El sistema operativo Android procesa esta información; la aplicación nunca tiene acceso a sus datos biométricos reales.</li>
+            <li><span class="highlight">SENSORES DE PROXIMIDAD:</span> Utilizados para el "Modo Pánico". Si el sensor detecta una cobertura física, la aplicación se bloquea instantáneamente para proteger la visibilidad del contenido.</li>
+            <li><span class="highlight">HARDWARE ID:</span> Se genera una marca forense basada en el ID de hardware para uso estrictamente local dentro de la interfaz, permitiendo la personalización del entorno de seguridad sin identificación externa.</li>
+        </ul>
+    </section>
+
+    <h2>03. SEGURIDAD DE LOS DATOS</h2>
+    <section>
+        <p>Implementamos medidas de seguridad de nivel L-9 para proteger la información:</p>
+        <ul>
+            <li><strong>FLAG_SECURE:</strong> La aplicación bloquea activamente las capturas de pantalla, grabaciones de pantalla y el "mirroring" en dispositivos externos.</li>
+            <li><strong>Aislamiento de procesos:</strong> Los datos de los "Tesla Secrets" están encapsulados en el entorno seguro de la aplicación.</li>
+            <li><strong>Cierre Automático:</strong> La sesión se protege cuando la aplicación pasa a segundo plano para prevenir accesos no autorizados.</li>
+        </ul>
+    </section>
+
+    <h2>04. SERVICIOS DE TERCEROS</h2>
+    <section>
+        <p>La aplicación no muestra anuncios ni utiliza servicios de terceros que recopilen información de identificación personal. La integridad del sistema es nuestra prioridad absoluta.</p>
+    </section>
+
+    <h2>05. CONTACTO</h2>
+    <section>
+        <p>Si tiene preguntas sobre este protocolo de privacidad, puede establecer contacto a través del canal Concierge:</p>
+        <p>Email: <a href="mailto:infernalhacking@gmail.com">infernalhacking@gmail.com</a></p>
+    </section>
+
+    <footer>
+        <p>TOP SECRET PROJECT &copy; 2024 - SR TECH</p>
+        <p>TERMINANDO CONEXIÓN... OK</p>
+    </footer>
+</div>
+
+</body>
+</html>
